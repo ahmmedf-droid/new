@@ -40,9 +40,9 @@ export function buildScenes(cfg,tl,only){
 const T=i=>tl.scenes[i];
 const defs=[
 ()=>{ // 1. traffic + heat
-  const scene=new THREE.Scene(),cam=camera(36);skyDome(scene,'#ffb347','#ffe9b8');scene.fog=new THREE.Fog(0xffe2b0,13,30);const r=rng(7);
-  lights(scene,{pos:[3.5,8,6],sun:0xffe0a8,power:3.1,sky:0xfff0d0,hemi:1.35,rim:0xffb066,ext:7});
-  plane(5.2,40,0x6e7183,scene,[0,0,-10]);plane(40,60,0xd8c7a8,scene,[0,-.02,-10]);for(const s of[1,-1])box(.9,.14,40,0xe9dcc4,[s*3,.05,-10],scene,.04);for(let i=0;i<14;i++)box(.1,.01,.9,0xffffff,[0,.01,2-i*1.9],scene,.004);
+  const scene=new THREE.Scene(),cam=camera(36);skyDome(scene,'#ff9d4d','#ffeccb');scene.fog=new THREE.Fog(0xffe3bd,12,30);const r=rng(7);
+  lights(scene,{pos:[3.5,8,6],sun:0xffecc8,power:2.9,sky:0xfff6e6,hemi:1.75,rim:0xffb066,ext:7});
+  plane(5.2,40,print(0x777b8e,0x9a9db0,'road',5,38),scene,[0,0,-10]);plane(40,60,0xd8c7a8,scene,[0,-.02,-10]);for(const s of[1,-1])box(.9,.14,40,0xe9dcc4,[s*3,.05,-10],scene,.04);for(let i=0;i<14;i++)box(.1,.01,.9,0xffffff,[0,.01,2-i*1.9],scene,.004);
   city(scene,r);const sun=sph(1.25,new THREE.MeshBasicMaterial({color:0xfff6c9,toneMapped:false,fog:false}),[1.9,8.3,-16],scene);sun.castShadow=false;const halo=sph(1.9,new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.4,fog:false}),[1.9,8.3,-16.5],scene);halo.castShadow=false;
   const vs=[];const add=(m,x,z)=>{m.position.set(x,0,z);scene.add(m);vs.push({m,z,x,p:r()*6})};
   [['চা ঘর',-1.95,3.0,-1.6,0xf0523d],['ফার্মেসি',1.95,3.1,-2.3,0x17a398],['বই ঘর',-1.95,3.35,-4.6,0x3d7bff],['মিষ্টি ঘর',1.95,3.5,-5.6,0xe94f9a],['জুতা ঘর',-1.95,3.7,-8,0xff8a1f]].forEach(([s,x,y,z,c])=>{const b=bladeSign(s,c);b.position.set(x,y,z);scene.add(b);box(.9,.05,.05,0x5a5f6e,[x+Math.sign(x)*.8,y+.1,z-.02],scene,.01)});
@@ -112,7 +112,7 @@ const defs=[
       aim(cam,mix([.7,2.35,8.1],[-.3,2.2,7.2],ease(t/S.dur)),[0,1.95,0])}}},
 ()=>{ // 6. delivery ride
   const scene=new THREE.Scene(),cam=camera(38);skyDome(scene,'#49b6f2','#d5f3ff');scene.fog=new THREE.Fog(0xd5f3ff,15,34);const r=rng(21);const sl=lights(scene,{pos:[4,8,7],power:2.8,hemi:1.5,ext:6});
-  plane(5,80,0x737891,scene,[0,0,-15]);plane(60,90,0x93d67a,scene,[0,-.02,-15]);for(const s of[1,-1])box(.8,.14,80,0xf0e6d2,[s*2.85,.05,-15],scene,.04);
+  plane(5,80,print(0x737891,0x9599b2,'road',5,76),scene,[0,0,-15]);plane(60,90,0x93d67a,scene,[0,-.02,-15]);for(const s of[1,-1])box(.8,.14,80,0xf0e6d2,[s*2.85,.05,-15],scene,.04);
   const strip=grp([0,0,0],scene);for(let i=0;i<30;i++)box(.11,.01,1,0xffffff,[0,.012,8-i*2],strip,.004);const bl=city(scene,r,-32,6,4.1);const tr=[...Array(14)].map((_,i)=>{const g=tree(1.5+r()*.5,i%2?0x4fb05a:0x6cc24a);scene.add(g);return{g,s:i%2?1:-1,z:-i*2.6}});
   const cl=[cloud(scene,[-2.5,8.6,-22],1.3),cloud(scene,[2.8,9.6,-24],1.6)];
   const g=grp([0,0,.6],scene),sc=scooter();g.add(sc);const d=rider();d.g.position.set(0,.34,-.3);g.add(d.g);
@@ -122,7 +122,7 @@ const defs=[
   return{scene,cam,update(t,S){const D=t*9;strip.position.z=D%2;bl.forEach(b=>{b.userData.z??=b.position.z;b.position.z=((b.userData.z+D*1+34)%38)-32});tr.forEach(o=>o.g.position.set(o.s*2.85,.1,((o.z+D+32)%38)-30));jam.forEach(([m,x,z],i)=>{m.position.set(x,0,z+t*4.6);m.w&&m.w.forEach(w=>w.rotation.x=t*5)});cl.forEach((c,i)=>c.position.x+=0);
       const sway=Math.sin(t*2.1);g.position.x=sway*.32;g.rotation.z=-Math.cos(t*2.1)*.075;g.rotation.y=Math.cos(t*2.1)*.09;g.position.y=Math.abs(Math.sin(t*11))*.018;sc.w.forEach(w=>w.rotation.x=t*24);
       const wv=seg(t,2.6,2.9)*(1-seg(t,4.1,4.4));d.pose({t,pin:false,lean:.1,head:[-.08,0,-sway*.05],L:mix([.3,1.0,.76],[.78,1.85+Math.sin(t*13)*.06,.3],wv),R:[-.3,1.0,.76],FL:[.16,.12,.44],FR:[-.16,.12,.44],smile:1,open:.3+.25*wv,brow:.4,look:[sway*.3,0]});
-      lines.forEach(l=>{l.m.position.set(l.x+(l.x>0?.6:-.6),l.y,((l.z+t*26)%18)-10)});const ps=pop(t,.5);pin.scale.setScalar(ps*.75);pin.position.x=g.position.x;pin.position.y=3.02+hopY(t,1.3)*.16;
+      lines.forEach(l=>{l.m.position.set(l.x+(l.x>0?.6:-.6),l.y,((l.z+t*26)%18)-10)});const ps=pop(t,.5);pin.scale.setScalar(ps*.55);pin.position.x=g.position.x;pin.position.y=3.08+hopY(t,1.3)*.09;
       aim(cam,mix([1.7,1.75,7.6],[-1.3,2.0,7.0],ease(t/S.dur)),[0,1.75,0])},
     overlay(x,t){pill(x,'আসছে আপনার অর্ডার!',540,215,pop(t,1.0),'#ff6a2b','#fff',70)}}},
 ()=>{ // 7. at the door
@@ -158,12 +158,12 @@ const defs=[
   const scene=new THREE.Scene(),cam=camera(36);skyDome(scene,'#37aaf0','#dff6ff');lights(scene,{pos:[3.5,8,8],power:2.7,hemi:1.55,ext:7});plane(30,30,0x93d67a,scene);plane(8,12,print(0xf0dfbe,0xddc79f,'paver',11,16),scene,[0,.01,4]);const bl3=bulbs([-2.5,3.0,.35],[2.5,3.0,.35],17,.22,scene);for(const x of[-2.15,2.15]){const g=grp([x,0,.9],scene);cyl(.24,.18,.4,0xe07a4a,[0,.2,0],g);for(let i=0;i<9;i++){const a=i*2.4;sph(.13,0x4fb05a,[Math.cos(a)*.14,.5+(i%3)*.07,Math.sin(a)*.14],g);if(i%2)sph(.07,[0xff5d73,0xffc83d,0xffffff][i%3],[Math.cos(a)*.2,.62+(i%3)*.06,Math.sin(a)*.2+.05],g)}};
   const sf=shopFront(cfg);sf.position.set(0,0,-.9);scene.add(sf);const tr=[[-3,-1.6],[3,-1.6],[-2.75,.2],[2.75,.2]].map(([x,z])=>{const t=tree(1.9);t.position.set(x,0,z);scene.add(t);return t});cloud(scene,[-2.3,7.2,-9],1.1);cloud(scene,[2.5,8.3,-10],1.3);
   for(let i=0;i<13;i++){const x=(i-6)*.5;const f=put(new THREE.ConeGeometry(.13,.26,3),[0xffc83d,0xf0523d,0x3d7bff,0xffffff][i%4],[x,4.95-.28*(1-(x/3)**2),.15],[0,0,Math.PI],[1,1,.2],scene)}
-  const m=mina(),u=uncle(),d=rider();u.g.position.set(0,.34,.1);cyl(.7,.75,.34,0xffc83d,[0,.17,.1],scene,[0,0,0],44);m.g.position.set(-1.12,0,1.0);d.g.position.set(1.12,0,1.0);m.g.rotation.y=.16;d.g.rotation.y=-.16;scene.add(m.g,u.g,d.g);const bx=parcel(.5,.4,.42);d.g.add(bx);const bag=product(0);bag.scale.setScalar(.8);m.g.add(bag);const cf=confettiSys(scene,110,13,[0,3.0,-.35]);
+  const m=mina(),u=uncle(),d=rider();u.g.position.set(0,.34,.1);cyl(.7,.75,.34,0xffc83d,[0,.17,.1],scene,[0,0,0],44);m.g.position.set(-1.12,0,1.0);d.g.position.set(1.12,0,1.0);m.g.rotation.y=.16;d.g.rotation.y=-.16;scene.add(m.g,u.g,d.g);const bx=parcel(.5,.4,.42);d.g.add(bx);const bag=product(0);bag.scale.setScalar(.8);m.g.add(bag);const cfs=[-1.95,1.95].map((x,i)=>confettiSys(scene,60,13+i*8,[x,2.3,.5]));
   return{scene,cam,capUntil:3.75,update(t,S){bl3(t);const w=Math.sin(t*9)*.09;
       u.pose({t,bob:hopY(t,1.1)*.05,head:[0,0,Math.sin(t*3)*.06],L:mix([.6,1.72+w,.36],[.62,1.25,.42],seg(t,2.9,3.3)),R:[-.6,1.72-w,.36],smile:1,open:.45,brow:.7});
       m.pose({t,bob:hopY(t+.25,1.1)*.09,head:[0,.05,-.07+Math.sin(t*3.2)*.05],R:[-.58,1.82+w,.3],L:[.34,.66,.24],smile:1,open:.55,brow:.8});bag.position.set(.34,.4+hopY(t+.25,1.1)*.09,.26);
       d.pose({t,bob:hopY(t+.5,1.1)*.07,head:[0,-.05,.07+Math.sin(t*2.8)*.05],L:[.24,.98,.44],R:[-.24,.98,.44],smile:1,open:.35,brow:.6});bx.position.set(0,.98+hopY(t+.5,1.1)*.07,.52);
-      cf(t,.35);const e=seg(t,0,3.6);aim(cam,mix([0,2.2,8.6],[0,1.6,11.9],e),mix([0,2.1,0],[0,1.15,0],e))},
+      cfs.forEach(f=>f(t,.35));const e=seg(t,0,3.4);aim(cam,mix([0,2.1,10.6],[0,1.6,11.9],e),mix([0,1.75,0],[0,1.15,0],e))},
     overlay(x,t,S){const k=pop(t,3.7,.5);if(k<=.01)return;const pu=1+.035*Math.sin(t*6);
       x.save();x.translate(540,1430);x.scale(k,k);x.translate(-540,-1430);
       x.shadowColor='rgba(20,10,40,.4)';x.shadowBlur=40;x.shadowOffsetY=14;x.fillStyle='#fff';x.beginPath();x.roundRect(110,1305,860,250,60);x.fill();x.shadowColor='transparent';

@@ -24,7 +24,7 @@ export class Post{
       void main(){vec2 px=vec2(1./1080.,1./1920.);float z=lin(texture2D(d,v).x),c0=coc(z);vec3 c=texture2D(t,v).rgb;
         if(c0>.6){float w=1.;for(int i=0;i<18;i++){float k=sqrt((float(i)+.5)/18.)*c0,a=float(i)*2.39996;vec2 u=v+vec2(cos(a),sin(a))*k*px;float cs=coc(lin(texture2D(d,u).x));float g=smoothstep(k-2.,k+.5,cs+.01);vec3 s=texture2D(t,u).rgb;c+=s*g;w+=g;}c/=w;}
         float A=0.;for(int x=-1;x<=2;x++)for(int y=-1;y<=2;y++)A+=texture2D(ao,v+(vec2(x,y)-.5)*px*2.).r;A/=16.;
-        vec3 tint=mix(vec3(.42,.2,.3),vec3(1.),A);c*=mix(tint,vec3(1.),smoothstep(14.,30.,z));c+=texture2D(bl,v).rgb*.14;
+        vec3 tint=mix(vec3(.5,.27,.3),vec3(1.),A);c*=mix(tint,vec3(1.),smoothstep(14.,30.,z));c+=texture2D(bl,v).rgb*.14;
         float l=dot(c,vec3(.25,.6,.15));c=max(vec3(0.),mix(vec3(l),c,1.12));gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

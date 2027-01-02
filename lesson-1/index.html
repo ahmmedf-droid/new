@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My first website</title>
+<meta name="claude:search" content="A beginner lesson in making websites. The learner edits real HTML and CSS in a code box, sees the page change live beside it, and completes four small tasks that tick themselves off. White page with red and slate accents. Also: HTML tutorial, code playground, learn to code lesson 1.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#f1f4f5);--panel:light-dark(#e3ecf0,#1b2a32);--red:light-dark(#c90d06,#ff6a61);--slate:light-dark(#2e6f8e,#8cc4de);--rule:light-dark(#9fb4be,#47606d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+header{padding-bottom:0}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:28px}
+p{margin:0 0 12px;max-width:66ch}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pane{display:flex;flex-direction:column}
+label,.cap{font-weight:600;margin-bottom:8px}
+textarea,iframe{width:100%;height:380px;border:2px solid var(--slate);border-radius:6px}
+textarea{resize:vertical;padding:14px;background:#14212a;color:#f1f4f5;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;tab-size:2}
+iframe{background:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:6px;background:none;color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#say{min-height:1.5em;margin:0}
+.tasks{background:var(--panel)}
+ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--rule)}
+.tick{width:34px;height:34px;border:2px solid var(--slate);border-radius:50%;display:grid;place-items:center;font-weight:600}
+.ok .tick{background:var(--red);border-color:var(--red);color:var(--bg)}
+li p{margin-bottom:6px}
+.hint{color:var(--red);font-weight:600}
+.hint:empty{display:none}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--slate);font-weight:600}
+code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.tag{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.tag div{flex:1 1 150px;border-top:4px solid var(--slate);padding-top:10px}
+.tag div:nth-child(2){border-color:var(--red);flex-grow:1.6}
+.tag code{display:block;font-size:24px;margin-bottom:4px}
+@media(max-width:640px){.work,ol{grid-template-columns:minmax(0,1fr)}textarea{height:330px}iframe{height:260px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Make your first website</h1>
+<p>Change the code in the dark box. Your website changes at the same time. You can't break anything: “Start again” brings back the first version.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+<div class="work">
+<div class="pane"><label for="code">Your code</label>
+<textarea id="code" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea></div>
+<div class="pane"><div class="cap">Your website</div>
+<iframe id="view" title="Your website" sandbox=""></iframe></div>
+</div>
+<div class="bar"><button class="main" id="copy">Copy my code</button><button id="reset">Start again</button><p id="say" role="status"></p></div>
+</div></section>
+
+<section class="band tasks"><div class="in">
+<h2>Four small tasks</h2>
+<p id="count" role="status"></p>
+<ol id="list"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>How the code works</h2>
+<p>A website is text with <b>tags</b> around it. A tag tells the browser what the text is.</p>
+<div class="tag">
+<div><code>&lt;h1&gt;</code>Opening tag: a big title starts here</div>
+<div><code>Your Name</code>The words people see</div>
+<div><code>&lt;/h1&gt;</code>Closing tag: the title ends here. Notice the /</div>
+</div>
+<p><code>&lt;h1&gt;</code> is the main title, and <code>&lt;p&gt;</code> is a paragraph, which means normal text. This language is called <b>HTML</b>.</p>
+<p>The part inside <code>&lt;style&gt;</code> controls how the page looks, such as colours and sizes. This language is called <b>CSS</b>.</p>
+</div></section>
+
+<section class="band tasks"><div class="in">
+<h2>When you finish</h2>
+<p>Press “Copy my code”, paste it into our chat and write “lesson 1 done”. I'll check it, and then we'll add a photo, a button and your contact details in lesson 2.</p>
+</div></section>
+</main>
+
+<script>
+{
+const START = `<style>
+body {
+  background: gold;
+  color: black;
+  font-family: sans-serif;
+  padding: 24px;
+}
+</style>
+
+<h1>Your Name</h1>
+<p>Write about yourself here.</p>
+`;
+const $ = id => document.getElementById(id);
+const code = $('code'), KEY = 'lesson-1-code';
+const text = el => (el?.textContent || '').trim();
+
+// Each check returns true when done, or a short hint when something is wrong.
+const tasks = [
+  {t:'Change the title', d:'Find “Your Name”. Delete it and write your first name or a nickname.',
+   s:'<h1>Noor</h1>',
+   check(doc, src){
+     if (!/<h1>/i.test(src) || !/<\/h1>/i.test(src)) return 'The title needs <h1> before it and </h1> after it.';
+     const v = text(doc.querySelector('h1'));
+     return v !== '' && v !== 'Your Name';
+   }},
+  {t:'Write one sentence', d:'Find “Write about yourself here.” Change it to a sentence about you.',
+   s:'<p>I am learning to make websites.</p>',
+   check(doc, src){
+     if (!/<p>/i.test(src) || !/<\/p>/i.test(src)) return 'The sentence needs <p> before it and </p> after it.';
+     const v = text(doc.querySelector('p'));
+     return v !== '' && v !== 'Write about yourself here.';
+   }},
+  {t:'Change the background colour', d:'Find “gold”. Try skyblue, pink, tomato or lightgreen. Keep the ; at the end.',
+   s:'background: skyblue;',
+   check(doc, src){
+     const m = src.match(/background\s*:\s*([^;}\n]*)(;?)/i);
+     if (!m) return 'The line should look like this: background: skyblue;';
+     const v = m[1].trim().toLowerCase();
+     if (!v) return false;
+     if (!CSS.supports('color', v)) return 'The browser does not know that colour. Check the spelling.';
+     if (!m[2]) return 'Add ; at the end of the colour line.';
+     return v !== 'gold';
+   }},
+  {t:'Add a second paragraph', d:'Under your sentence, make a new line and write another paragraph with its own tags.',
+   s:'<p>I live with my family and I love football.</p>',
+   check(doc, src){
+     const open = (src.match(/<p>/gi) || []).length, close = (src.match(/<\/p>/gi) || []).length;
+     if (open > 1 && open !== close) return 'Each <p> needs its own </p>.';
+     return [...doc.querySelectorAll('p')].filter(p => text(p)).length > 1;
+   }}
+];
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+$('list').innerHTML = tasks.map((k,i) => `<li id="t${i}"><span class="tick" aria-hidden="true"></span><div><p><b>${k.t}</b></p><p>${k.d}</p><p class="hint"></p><details><summary>Show an example</summary><code>${esc(k.s)}</code></details></div></li>`).join('');
+
+const draw = () => {
+  const src = code.value;
+  $('view').srcdoc = '<!DOCTYPE html><meta charset="utf-8">' + src;
+  const doc = new DOMParser().parseFromString(src, 'text/html');
+  let n = 0;
+  tasks.forEach((k,i) => {
+    const r = k.check(doc, src), li = $('t'+i);
+    if (r === true) n++;
+    li.className = r === true ? 'ok' : '';
+    li.querySelector('.tick').textContent = r === true ? '✓' : '';
+    li.querySelector('.hint').textContent = typeof r === 'string' ? r : '';
+  });
+  const msg = n === tasks.length ? 'All 4 done. You made a website!' : `${n} of ${tasks.length} done`;
+  if ($('count').textContent !== msg) $('count').textContent = msg;
+  try { localStorage.setItem(KEY, src); } catch {}
+};
+
+let old = null;
+const resetLabel = () => { $('reset').textContent = old === null ? 'Start again' : 'Undo start again'; };
+code.addEventListener('input', () => { old = null; resetLabel(); $('say').textContent = ''; draw(); });
+$('reset').addEventListener('click', () => {
+  if (old === null) { old = code.value; code.value = START; } else { code.value = old; old = null; }
+  resetLabel(); $('say').textContent = ''; draw();
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(code.value); $('say').textContent = 'Copied. Now paste it into our chat.'; }
+  catch { code.focus(); code.select(); $('say').textContent = 'Your code is selected. Copy it from here.'; }
+});
+
+const boot = d => {
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch {}
+  code.value = d?.code ?? saved ?? START;
+  draw();
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({code: code.value}));
+if (hot?.ready) hot.ready(boot); else boot(hot?.data);
+}
+</script>
+</body>
+</html>
